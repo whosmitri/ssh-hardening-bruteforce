@@ -307,3 +307,37 @@ medusa -h 192.168.56.104 -n 24022 -U users.txt -P pass.txt -M ssh | tee ssh_atta
 These tests made it possible to examine the difference between the service's exposure on the default port and its behavior after the new security settings were implemented.
 
 The absence of successful authentication attempts should be evaluated alongside the firewall and SSH configuration evidence. Changing the SSH port alone does not provide effective protection against brute-force attacks.
+
+## 🍃 Before vs. After Hardening
+
+The comparison below summarizes the security changes implemented throughout the lab.
+
+| Security Aspect | Before | After |
+| - | - | - |
+| SSH Port | 22 | 24022 |
+| Root Login | Permitted | Disabled |
+| Password Authentication | Enabled | Disabled |
+| Public Key Authentication | Not configured for the test account | Enabled |
+| Authentication Attempts | Default configuration | Maximum of 3 per connection |
+| Incoming Connections | Default firewall behavior | Denied by default |
+| SSH Network Access | Available under the original configuration | Restricted to 192.168.56.0/24 |
+
+## 📖 Lessons Learned
+
+Throughout this lab, several important Linux administration and cybersecurity concepts were explored:
+
+* **SSH Security:** authentication mechanisms, public keys, and remote access configuration.
+* **Network Reconnaissance:** identifying ports, services, and authentication methods using Nmap.
+* **Brute-Force Analysis:** identifying weak credentials through controlled testing with Medusa.
+* **Linux Administration:** managing users, groups, permissions, and system services.
+* **Security Hardening:** reducing the attack surface through more restrictive configurations.
+* **Firewall Management:** applying traffic policies and subnet-based access restrictions.
+* **Security Validation:** comparing system behavior before and after implementing defensive controls.
+
+## ⚠️ Scope and Disclaimer
+
+This lab was developed strictly for educational purposes in an isolated virtual environment under my control.
+
+Reconnaissance and brute-force techniques were performed exclusively against virtual machines belonging to this lab.
+
+All credentials and wordlists used are fictional and intended solely for testing purposes.
