@@ -164,3 +164,63 @@ grep "SUCCESS" ssh_attack.txt
 ![](./images/ssh-attack-result.png)
 
 The results demonstrated that predictable credentials allowed successful authentication to the SSH service, exposing an insecure configuration vulnerable to password-guessing attacks.
+
+## 🛡️ SSH Hardening Configuration
+
+After identifying the weak credentials, security controls were implemented on the target machine.
+
+### 1. SSH Key Generation
+
+An SSH key pair was generated using the Ed25519 algorithm:
+
+```bash
+ssh-keygen -t ed25519 -C "Hardening SSH"
+```
+
+The public key was transferred to the server using:
+
+```bash
+ssh-copy-id ssh_audit@192.168.56.103
+```
+
+An authentication test was then performed:
+
+```bash
+ssh ssh_audit@192.168.56.103
+```
+
+The connection was successfully established using SSH key authentication, without requiring the account password.
+
+### 2. SSH Configuration
+
+A dedicated configuration file was created for the hardening settings at: `/etc/ssh/sshd_config.d/01-hardening.conf`
+
+The main configuration applied was:
+
+```bash
+Port 24022
+PermitRootLogin no
+MaxAuthTries 3
+PasswordAuthentication no
+PubkeyAuthentication yes
+KbdInteractiveAuthentication no
+```
+
+The purpose of each directive is described below:
+
+| Directive | Security Purpose |
+| - | - |
+| `Port 24022` | Changes the default SSH listening port |
+| `PermitRootLogin no` | Prevents direct remote root login |
+| `MaxAuthTries 3` | Limits authentication attempts per connection |
+| `PasswordAuthentication no` | Disables password-based authentication |
+| `PubkeyAuthentication yes` | Enables public key authentication |
+| `KbdInteractiveAuthentication no` | Disables keyboard-interactive authentication |
+
+Before applying the configuration, the main SSH configuration file was checked to ensure that the sshd_config.d directory was included.
+
+The configuration syntax was validated before restarting the service:
+
+```bash
+sudo sshd -t && sudo systemctl restart sshd
+```
