@@ -1,0 +1,6 @@
+admin
+root
+ssh
+ssh_audit
+suport
+user
