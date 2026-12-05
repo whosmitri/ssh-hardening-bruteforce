@@ -1,1 +1,138 @@
-# ssh-hardening-bruteforce
+# 🛡️ SSH Hardening & Brute Force Lab
+
+> A hands-on Linux security lab focused on controlled SSH authentication attacks and the implementation of defensive measures to reduce the attack surface.
+
+## 🗂️ Overview
+
+This lab explores the security of an SSH service in an isolated Linux environment by simulating unauthorized access attempts through a brute-force attack.
+
+Based on the findings, several hardening measures were implemented to strengthen SSH authentication, restrict network access, and reduce service exposure.
+
+The project covers two complementary security perspectives:
+
+* **Offensive Security:** reconnaissance, service enumeration, and controlled credential testing.
+* **Defensive Security:** public key authentication, access restrictions, and firewall configuration.
+
+## 🎯 Objectives
+
+* Understand how the SSH service works and how its authentication mechanisms operate.
+* Identify exposed services and open ports on a Linux machine.
+* Perform controlled brute-force testing using wordlists.
+* Identify weak credentials and insecure configurations.
+* Implement SSH key-based authentication.
+* Apply security hardening measures to the SSH server.
+* Configure firewall rules using UFW.
+* Compare the environment's behavior before and after implementing security controls.
+
+## ⚙️ Lab Environment
+
+| Component | Configuration |
+|---|---|
+| Virtualization | Oracle VirtualBox |
+| Network | Host-Only Adapter |
+| Target Machine | Arch Linux |
+| Attacker Machine | Kali Linux |
+| SSH Service | OpenSSH |
+| Network Scanning | Nmap |
+| Brute-Force Testing | Medusa |
+| Firewall | UFW |
+| SSH Key Algorithm | Ed25519 |
+
+### Network configuration:
+
+* Initial target IP: 192.168.56.103
+* Target IP after reboot: 192.168.56.104
+* Host-Only Network: 192.168.56.0/24
+* Default SSH port: 22
+* Hardened SSH port: 24022
+
+## 🪴 Environment Setup
+
+The environment was prepared on the target machine (Arch Linux).
+
+### 1. User Creation
+
+A dedicated user account was created for authentication testing:
+
+```bash
+sudo useradd ssh_audit -c "SSH Audit Test" -s /bin/bash
+sudo passwd ssh_audit
+```
+
+> Initial lab password: `qwerty`.
+
+The account was checked in /etc/passwd and /etc/group, confirming that it was not a member of the wheel group.
+
+### 2. Audit Directory
+
+A dedicated directory was created to store audit-related data:
+
+```bash
+sudo mkdir -p /opt/audit_data
+sudo chown -R ssh_audit:ssh_audit /opt/audit_data
+sudo chmod 750 /opt/audit_data
+```
+
+Directory permissions were verified using:
+
+```bash
+ls -ld /opt/audit_data
+```
+
+### 3. SSH Service Verification
+
+The SSH service was already installed on the system.
+
+```bash
+sudo systemctl status sshd
+```
+
+An initial connection test was performed from the attacker machine:
+
+```bash
+ssh ssh_audit@192.168.56.103
+```
+
+Authentication succeeded using the configured weak password.
+
+![Creation of some garbage files, just for the lab](./images/ssh_audit-access-test.png)
+
+## 🔍 Attack Methodology
+
+All offensive activities were performed from the Kali Linux machine, exclusively against the virtual machine belonging to this lab.
+
+### 1. Service Discovery
+
+The SSH port and service version were identified using:
+
+```bash
+nmap -sV -p 22 192.168.56.103
+```
+
+The scan identified:
+* Port: 22
+* State: open
+* Service: ssh
+* And service version.
+
+### 2. SSH Enumeration
+
+The available authentication methods and the server's public host keys were investigated using:
+
+```bash
+nmap -p 22 --script ssh-auth-methods,ssh-hostkey 192.168.56.103 | tee ssh_info.txt
+```
+
+### 3. Wordlist Creation
+
+A small username list was created:
+
+```bash
+echo -e "admin\nroot\nssh\nssh_audit\nsuport\nuser" > users.txt
+```
+
+A password list was also created for testing:
+
+```bash
+echo -e "admin\nqwerty\n123456\nWelcome123\npassword" > pass.txt
+```
