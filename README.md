@@ -224,3 +224,52 @@ The configuration syntax was validated before restarting the service:
 ```bash
 sudo sshd -t && sudo systemctl restart sshd
 ```
+
+## 🧱 Firewall Configuration
+
+UFW (Uncomplicated Firewall) was used to control incoming and outgoing traffic on the target machine.
+
+### 1. Installation
+
+```bash
+sudo pacman -S ufw
+```
+
+### 2. Default Policies
+
+Deny incoming connections:
+
+```bash
+sudo ufw default deny incoming
+```
+
+Allow outgoing connections:
+
+```bash
+sudo ufw default allow outgoing
+```
+
+### 3. SSH Access Restriction
+
+A firewall rule was created to allow TCP connections on port 24022 exclusively from the lab's internal subnet:
+
+```bash
+sudo ufw allow from 192.168.56.0/24 to any port 24022 proto tcp
+```
+
+This configuration restricts SSH access to devices within the network range designated for administrative access in the lab.
+
+### 4. Firewall Activation
+
+```bash
+sudo systemctl enable --now ufw
+sudo ufw enable
+```
+
+The applied rules were verified using:
+
+```bash
+sudo ufw status verbose
+```
+
+![](./images/firewall-status.png)
