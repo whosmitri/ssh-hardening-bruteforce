@@ -1,0 +1,27 @@
+Medusa v2.3 [http://www.foofus.net] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
+
+2026-12-04 16:41:19 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: admin (1 of 6, 0 complete) Password: admin (1 of 5 complete)
+2026-12-04 16:41:21 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: admin (1 of 6, 0 complete) Password: qwerty (2 of 5 complete)
+2026-12-04 16:41:23 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: admin (1 of 6, 0 complete) Password: 123456 (3 of 5 complete)
+2026-12-04 16:41:26 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: admin (1 of 6, 0 complete) Password: Welcome123 (4 of 5 complete)
+2026-12-04 16:41:30 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: admin (1 of 6, 0 complete) Password: password (5 of 5 complete)
+2026-12-04 16:41:31 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: root (2 of 6, 1 complete) Password: admin (1 of 5 complete)
+2026-12-04 16:41:31 ACCOUNT FOUND: [ssh] Host: 192.168.56.103 User: root Password: admin [SUCCESS]
+2026-12-04 16:41:33 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: ssh (3 of 6, 2 complete) Password: admin (1 of 5 complete)
+2026-12-04 16:41:35 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: ssh (3 of 6, 2 complete) Password: qwerty (2 of 5 complete)
+2026-12-04 16:41:37 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: ssh (3 of 6, 2 complete) Password: 123456 (3 of 5 complete)
+2026-12-04 16:41:41 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: ssh (3 of 6, 2 complete) Password: Welcome123 (4 of 5 complete)
+2026-12-04 16:41:44 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: ssh (3 of 6, 2 complete) Password: password (5 of 5 complete)
+2026-12-04 16:41:47 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: ssh_audit (4 of 6, 3 complete) Password: admin (1 of 5 complete)
+2026-12-04 16:41:48 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: ssh_audit (4 of 6, 3 complete) Password: qwerty (2 of 5 complete)
+2026-12-04 16:41:48 ACCOUNT FOUND: [ssh] Host: 192.168.56.103 User: ssh_audit Password: qwerty [SUCCESS]
+2026-12-04 16:41:52 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: suport (5 of 6, 4 complete) Password: admin (1 of 5 complete)
+2026-12-04 16:41:56 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: suport (5 of 6, 4 complete) Password: qwerty (2 of 5 complete)
+2026-12-04 16:42:00 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: suport (5 of 6, 4 complete) Password: 123456 (3 of 5 complete)
+2026-12-04 16:42:04 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: suport (5 of 6, 4 complete) Password: Welcome123 (4 of 5 complete)
+2026-12-04 16:42:05 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: suport (5 of 6, 4 complete) Password: password (5 of 5 complete)
+2026-12-04 16:42:08 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: user (6 of 6, 5 complete) Password: admin (1 of 5 complete)
+2026-12-04 16:42:10 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: user (6 of 6, 5 complete) Password: qwerty (2 of 5 complete)
+2026-12-04 16:42:15 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: user (6 of 6, 5 complete) Password: 123456 (3 of 5 complete)
+2026-12-04 16:42:17 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: user (6 of 6, 5 complete) Password: Welcome123 (4 of 5 complete)
+2026-12-04 16:42:20 ACCOUNT CHECK: [ssh] Host: 192.168.56.103 (1 of 1, 0 complete) User: user (6 of 6, 5 complete) Password: password (5 of 5 complete)
