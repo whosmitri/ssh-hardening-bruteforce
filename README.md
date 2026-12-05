@@ -273,3 +273,37 @@ sudo ufw status verbose
 ```
 
 ![](./images/firewall-status.png)
+
+## 🔬 Validation and Results
+
+After implementing the hardening measures, additional tests were performed to evaluate the environment's behavior.
+
+### 1. Network Address Verification
+
+After a reboot, the target machine received a new IP address through DHCP: `192.168.56.104`
+
+Since the UFW rule applies to the entire 192.168.56.0/24 subnet, the IP address change did not require any firewall rule updates.
+
+### 2. Brute-Force Test - Default SSH Port
+
+The test was repeated against the default SSH port:
+
+```bash
+medusa -h 192.168.56.104 -U users.txt -P pass.txt -M ssh | tee ssh_attack_after_22.txt
+```
+
+![](./images/ssh-attack-result-after-22.png)
+
+### 3. Brute-Force Test — Custom SSH Port
+
+A second test was performed against the custom port configured during the hardening process:
+
+```
+medusa -h 192.168.56.104 -n 24022 -U users.txt -P pass.txt -M ssh | tee ssh_attack_after_24022.txt
+```
+
+![](./images/ssh-attack-result-after-24022.png)
+
+These tests made it possible to examine the difference between the service's exposure on the default port and its behavior after the new security settings were implemented.
+
+The absence of successful authentication attempts should be evaluated alongside the firewall and SSH configuration evidence. Changing the SSH port alone does not provide effective protection against brute-force attacks.
