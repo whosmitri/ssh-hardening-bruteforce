@@ -1,3 +1,5 @@
+**English** | [Português](./README_pt-br.md)
+
 # 🛡️ SSH Hardening & Brute Force Lab
 
 > A hands-on Linux security lab focused on controlled SSH authentication attacks and the implementation of defensive measures to reduce the attack surface.
